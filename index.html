@@ -1,0 +1,1772 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VELOURS &amp; SUCRE | Haute Pâtisserie</title>
+    <!-- Google Fonts: Cormorant Garamond for Luxury Editorial Headings + Plus Jakarta Sans for Crisp UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- FontAwesome 6 for Crisp Icons -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/all.css" />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind CSS Custom Configuration -->
+    <!-- Custom Tailwind Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cream: "#FAF6F0",
+              champagne: "#F2E8DC",
+              espresso: "#2C1810",
+              cocoa: "#5C3A21",
+              gold: "#C59B5F",
+              goldDark: "#A67C41",
+              berry: "#8B3A4C",
+              berryDark: "#6E2B3A",
+            },
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', "Georgia", "serif"],
+              sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              luxury:
+                "0 10px 30px -5px rgba(44, 24, 16, 0.08), 0 4px 12px -2px rgba(197, 155, 95, 0.14)",
+              luxuryHover:
+                "0 22px 42px -10px rgba(44, 24, 16, 0.16), 0 0 0 1.5px rgba(197, 155, 95, 0.7)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="antialiased selection:bg-gold selection:text-white flex flex-col min-h-screen"
+  >
+    <!-- ===================================================================== -->
+    <!-- TOP CONTINUOUS INFINITE ANNOUNCEMENT & QUOTE MARQUEE BAR              -->
+    <!-- ===================================================================== -->
+    <div
+      class="bg-espresso text-cream border-b border-gold/30 py-2.5 marquee-wrapper select-none z-50"
+    >
+      <div
+        class="marquee-track-left flex items-center text-xs sm:text-[13px] tracking-[0.14em] uppercase font-medium"
+      >
+        <!-- Track Copy 1 -->
+        <div class="flex items-center shrink-0">
+          <span class="mx-6 flex items-center gap-2.5">
+            <i class="fa-solid fa-crown text-gold text-[11px]"></i>
+            Handcrafted Daily with Valrhona Chocolate
+          </span>
+          <span class="text-gold/60">•</span>
+          <span class="mx-6 flex items-center gap-2.5">
+            <i class="fa-solid fa-gift text-gold text-[11px]"></i>
+            Complimentary Chilled Luxury Gift Box on Orders Over $75
+          </span>
+          <span class="text-gold/60">•</span>
+          <span class="mx-6 flex items-center gap-2.5">
+            <i
+              class="fa-solid fa-wand-magic-sparkles text-gold text-[11px]"
+            ></i>
+            Baked Fresh Every Dawn in Our Atelier
+          </span>
+          <span class="text-gold/60">•</span>
+          <span class="mx-6 flex items-center gap-2.5">
+            <i class="fa-solid fa-seedling text-gold text-[11px]"></i>
+            Pure Madagascar Bourbon Vanilla &amp; 24K Edible Gold Leaf
+          </span>
+          <span class="text-gold/60">•</span>
+        </div>
+        <!-- Track Copy 2 (Seamless Loop) -->
+        <div class="flex items-center shrink-0" aria-hidden="true">
+          <span class="mx-6 flex items-center gap-2.5">
+            <i class="fa-solid fa-crown text-gold text-[11px]"></i>
+            Handcrafted Daily with Valrhona Chocolate
+          </span>
+          <span class="text-gold/60">•</span>
+          <span class="mx-6 flex items-center gap-2.5">
+            <i class="fa-solid fa-gift text-gold text-[11px]"></i>
+            Complimentary Chilled Luxury Gift Box on Orders Over $75
+          </span>
+          <span class="text-gold/60">•</span>
+          <span class="mx-6 flex items-center gap-2.5">
+            <i
+              class="fa-solid fa-wand-magic-sparkles text-gold text-[11px]"
+            ></i>
+            Baked Fresh Every Dawn in Our Atelier
+          </span>
+          <span class="text-gold/60">•</span>
+          <span class="mx-6 flex items-center gap-2.5">
+            <i class="fa-solid fa-seedling text-gold text-[11px]"></i>
+            Pure Madagascar Bourbon Vanilla &amp; 24K Edible Gold Leaf
+          </span>
+          <span class="text-gold/60">•</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY LUXURY HEADER (Adapts to Auth State & Current View)            -->
+    <!-- ===================================================================== -->
+    <header
+      class="sticky top-0 z-40 bg-cream/92 backdrop-blur-md border-b border-gold/25 transition-all"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+      >
+        <!-- Brand Logo (Clicking always navigates back to Home) -->
+        <a
+          href="#home"
+          onclick="
+            navigateTo('home');
+            return false;
+          "
+          class="group flex items-center gap-3 focus:outline-none"
+        >
+          <div
+            class="w-11 h-11 rounded-full bg-espresso text-gold flex items-center justify-center border border-gold/50 shadow-sm group-hover:scale-105 transition-transform duration-300"
+          >
+            <!-- Custom SVG Crown / Pastry Cloche Emblem -->
+            <svg
+              class="w-6 h-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" />
+              <path d="M4 17a8 8 0 0 1 16 0" />
+              <path d="M2 17h20" />
+              <path d="M5 20h14" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="font-serif text-2xl sm:text-3xl font-bold tracking-wider text-espresso leading-none"
+            >
+              VELOURS <span class="text-gold">&amp;</span> SUCRE
+            </span>
+            <span
+              class="text-[10px] uppercase tracking-[0.28em] text-cocoa/75 mt-1 font-medium"
+            >
+              Haute Pâtisserie
+            </span>
+          </div>
+        </a>
+
+        <!-- Center Quick Anchor Links (Desktop) -->
+        <nav
+          id="header-center-links"
+          class="hidden lg:flex items-center gap-7 text-sm font-semibold text-espresso/85"
+        >
+          <a
+            href="#boutique-menu"
+            onclick="
+              navigateTo('home');
+              return false;
+            "
+            class="hover:text-goldDark transition-colors"
+            >Collections</a
+          >
+          <a
+            href="#atelier-gallery"
+            onclick="
+              scrollToSection('atelier-gallery');
+              return false;
+            "
+            class="hover:text-goldDark transition-colors"
+            >Atelier Gallery</a
+          >
+          <a
+            href="#bespoke-story"
+            onclick="
+              scrollToSection('bespoke-story');
+              return false;
+            "
+            class="hover:text-goldDark transition-colors"
+            >Our Craft</a
+          >
+        </nav>
+
+        <!-- Right Navigation Controls (Hidden on Login/Register pages) -->
+        <div id="header-nav-controls" class="flex items-center gap-3 sm:gap-5">
+          <!-- LOGGED OUT STATE -->
+          <div id="auth-logged-out" class="flex items-center gap-2.5 sm:gap-3">
+            <button
+              onclick="navigateTo('login')"
+              class="px-4 sm:px-5 py-2 rounded-full text-sm font-semibold text-espresso border border-gold/70 hover:bg-gold hover:text-white transition-all duration-200 shadow-xs cursor-pointer"
+            >
+              Login
+            </button>
+            <button
+              onclick="navigateTo('register')"
+              class="px-4 sm:px-5 py-2 rounded-full text-sm font-semibold text-cream bg-espresso hover:bg-cocoa border border-espresso transition-all duration-200 shadow-sm cursor-pointer"
+            >
+              Register
+            </button>
+          </div>
+
+          <!-- LOGGED IN STATE -->
+          <div id="auth-logged-in" class="hidden items-center gap-3 sm:gap-6">
+            <!-- Personalized Greeting -->
+            <span
+              id="user-greeting"
+              class="text-sm sm:text-base font-semibold text-espresso"
+            >
+              Hello, Guest
+            </span>
+
+            <!-- Cart Icon & Floating Dropdown Wrapper -->
+            <div class="relative" id="cart-dropdown-wrapper">
+              <button
+                id="header-cart-btn"
+                onclick="toggleCartDropdown(event)"
+                aria-label="Shopping Cart"
+                class="relative p-2.5 rounded-full text-espresso hover:bg-champagne/80 transition-colors duration-200 flex items-center gap-1.5 cursor-pointer"
+              >
+                <i class="fa-solid fa-bag-shopping text-lg text-berry"></i>
+                <span
+                  id="header-cart-count"
+                  class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold text-white bg-berry rounded-full shadow-xs"
+                >
+                  0
+                </span>
+              </button>
+
+              <!-- Floating Quick-Cart Dropdown Drawer -->
+              <div
+                id="cart-dropdown-menu"
+                class="cart-dropdown closed absolute right-0 mt-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gold/35 z-50 overflow-hidden"
+              >
+                <!-- Dropdown Header -->
+                <div
+                  class="px-5 py-3.5 bg-champagne/60 border-b border-gold/20 flex items-center justify-between"
+                >
+                  <span class="font-serif font-bold text-espresso text-lg"
+                    >Your Selection</span
+                  >
+                  <span
+                    id="dropdown-items-label"
+                    class="text-xs font-medium text-cocoa/75"
+                    >0 items</span
+                  >
+                </div>
+
+                <!-- Dropdown Items List -->
+                <div
+                  id="dropdown-cart-items"
+                  class="max-h-80 overflow-y-auto mini-cart-scroll divide-y divide-gold/15 px-4 py-2"
+                >
+                  <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Dropdown Footer Action -->
+                <div class="p-4 bg-cream border-t border-gold/25">
+                  <div
+                    class="flex items-center justify-between text-sm font-semibold text-espresso mb-3 px-1"
+                  >
+                    <span>Subtotal</span>
+                    <span
+                      id="dropdown-subtotal"
+                      class="font-serif text-lg font-bold text-berry"
+                      >$0.00</span
+                    >
+                  </div>
+                  <button
+                    onclick="openCartPage()"
+                    class="w-full py-2.5 px-4 rounded-xl bg-espresso hover:bg-berry text-white text-sm font-semibold tracking-wide transition-colors duration-200 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>View All Products</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logout Button -->
+            <button
+              onclick="handleLogout()"
+              class="px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-berry border border-berry/40 hover:bg-berry hover:text-white transition-all duration-200 cursor-pointer"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN CONTENT CONTAINER (Switches Cleanly Between Dedicated Views)     -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow">
+      <!-- =================================================================== -->
+      <!-- VIEW 1: HOME / LUXURY BOUTIQUE EXPERIENCE (#home)                   -->
+      <!-- =================================================================== -->
+      <section id="view-home" class="view-section">
+        <!-- 1. HERO EDITORIAL SHOWCASE WITH MULTI-IMAGE COLLAGE -->
+        <div
+          class="relative overflow-hidden bg-espresso text-cream py-14 sm:py-20 lg:py-24 border-b border-gold/30"
+        >
+          <div class="absolute inset-0 opacity-20">
+            <img
+              src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=80"
+              alt="Artisan Chocolate Cake Backdrop"
+              onerror="
+                this.onerror = null;
+                this.src =
+                  'https://placehold.co/1600x900/2C1810/C59B5F?text=Velours+%26+Sucre';
+              "
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/92 to-espresso/75"
+          ></div>
+
+          <div
+            class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+          >
+            <!-- Left Editorial Typography -->
+            <div class="lg:col-span-6 space-y-6">
+              <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs uppercase tracking-[0.24em] font-semibold"
+              >
+                <i class="fa-solid fa-sparkles"></i>
+                <span>Parisian &amp; Viennese Sweet Couture</span>
+              </div>
+
+              <h1
+                class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight"
+              >
+                Artisanal Cakes &amp; Cupcakes Crafted for
+                <span class="italic text-gold font-normal"
+                  >Pure Indulgence</span
+                >
+              </h1>
+
+              <p
+                class="text-champagne/85 text-base sm:text-lg max-w-xl leading-relaxed"
+              >
+                Every creation at
+                <strong class="text-cream font-semibold"
+                  >Velours &amp; Sucre</strong
+                >
+                is hand-sculpted at dawn using single-origin Valrhona
+                couverture, organic Normandy butter, and delicate floral
+                infusions.
+              </p>
+
+              <div class="pt-2 flex flex-wrap items-center gap-4">
+                <a
+                  href="#boutique-menu"
+                  class="px-7 py-3.5 rounded-full bg-gold hover:bg-goldDark text-espresso font-bold text-sm tracking-wide transition-all shadow-lg hover:shadow-gold/30 flex items-center gap-2"
+                >
+                  <span>Explore Collections</span>
+                  <i class="fa-solid fa-arrow-down text-xs"></i>
+                </a>
+                <a
+                  href="#atelier-gallery"
+                  class="px-7 py-3.5 rounded-full border border-champagne/35 hover:border-gold text-cream hover:text-gold font-semibold text-sm transition-all"
+                >
+                  Atelier Visual Gallery
+                </a>
+              </div>
+
+              <!-- Subtle Craft Metrics -->
+              <div
+                class="grid grid-cols-3 gap-4 pt-4 border-t border-gold/20 max-w-md"
+              >
+                <div>
+                  <span
+                    class="font-serif text-2xl sm:text-3xl font-bold text-gold block"
+                    >12+</span
+                  >
+                  <span
+                    class="text-[11px] uppercase tracking-wider text-champagne/70"
+                    >Signature Recipes</span
+                  >
+                </div>
+                <div>
+                  <span
+                    class="font-serif text-2xl sm:text-3xl font-bold text-gold block"
+                    >24K</span
+                  >
+                  <span
+                    class="text-[11px] uppercase tracking-wider text-champagne/70"
+                    >Edible Gold Leaf</span
+                  >
+                </div>
+                <div>
+                  <span
+                    class="font-serif text-2xl sm:text-3xl font-bold text-gold block"
+                    >100%</span
+                  >
+                  <span
+                    class="text-[11px] uppercase tracking-wider text-champagne/70"
+                    >Baked Every Dawn</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Multi-Image Visual Collage -->
+            <div class="lg:col-span-6 grid grid-cols-12 gap-4 items-center">
+              <div
+                class="col-span-7 relative rounded-3xl overflow-hidden shadow-2xl border border-gold/35 aspect-[4/5] group"
+              >
+                <img
+                  src="images/dow7.jpg"
+                  alt="Royal Raspberry Entremet"
+                  onerror="
+                    this.onerror = null;
+                    this.src =
+                      'https://placehold.co/700x850/4A2E32/FAF6F0?text=Signature+Entremet';
+                  "
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div
+                  class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/95 via-espresso/50 to-transparent p-5"
+                >
+                  <span
+                    class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold"
+                    >Chef's Masterpiece</span
+                  >
+                  <p
+                    class="font-serif text-xl sm:text-2xl text-cream font-bold"
+                  >
+                    Royal Raspberry Mille-Feuille
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-span-5 space-y-4">
+                <div
+                  class="relative rounded-2xl overflow-hidden shadow-xl border border-gold/30 aspect-square group"
+                >
+                  <img
+                    src="images/dow14.jpg"
+                    alt="Artisan Rosewater Cupcake"
+                    onerror="
+                      this.onerror = null;
+                      this.src =
+                        'https://placehold.co/500x500/F2E8DC/2C1810?text=Artisan+Cupcake';
+                    "
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div
+                    class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/90 to-transparent p-3.5"
+                  >
+                    <p class="font-serif text-base text-cream font-semibold">
+                      Rosewater Cupcakes
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="relative rounded-2xl overflow-hidden shadow-xl border border-gold/30 aspect-square group"
+                >
+                  <img
+                    src="images/dow5.jpg"
+                    alt="Parisian Couture Macarons"
+                    onerror="
+                      this.onerror = null;
+                      this.src =
+                        'https://placehold.co/500x500/8B3A4C/FAF6F0?text=Couture+Macarons';
+                    "
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div
+                    class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/90 to-transparent p-3.5"
+                  >
+                    <p class="font-serif text-base text-cream font-semibold">
+                      Parisian Macarons
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. SECOND CONTINUOUS INFINITE ANIMATED LUXURY ICONS & BADGES STRIP -->
+        <div
+          class="bg-champagne border-b border-gold/35 py-4 marquee-wrapper select-none shadow-xs"
+        >
+          <div class="marquee-track-right flex items-center">
+            <!-- Badge Strip Copy 1 -->
+            <div class="flex items-center shrink-0 gap-5 px-3">
+              <div
+                class="badge-float flex items-center gap-3 bg-white/90 px-5 py-2.5 rounded-full border border-gold/40 shadow-xs"
+              >
+                <span
+                  class="w-8 h-8 rounded-full bg-espresso text-gold flex items-center justify-center text-sm"
+                >
+                  <i class="fa-solid fa-award"></i>
+                </span>
+                <span
+                  class="text-xs sm:text-sm font-bold text-espresso tracking-wide"
+                  >Artisan Chocolatier</span
+                >
+              </div>
+
+              <div
+                class="badge-float flex items-center gap-3 bg-white/90 px-5 py-2.5 rounded-full border border-gold/40 shadow-xs"
+                style="animation-delay: 0.4s"
+              >
+                <span
+                  class="w-8 h-8 rounded-full bg-berry text-cream flex items-center justify-center text-sm"
+                >
+                  <i class="fa-solid fa-leaf"></i>
+                </span>
+                <span
+                  class="text-xs sm:text-sm font-bold text-espresso tracking-wide"
+                  >100% Organic Normandy Butter</span
+                >
+              </div>
+
+              <div
+                class="badge-float flex items-center gap-3 bg-white/90 px-5 py-2.5 rounded-full border border-gold/40 shadow-xs"
+                style="animation-delay: 0.8s"
+              >
+                <span
+                  class="w-8 h-8 rounded-full bg-espresso text-gold flex items-center justify-center text-sm"
+                >
+                  <i class="fa-solid fa-snowflake"></i>
+                </span>
+                <span
+                  class="text-xs sm:text-sm font-bold text-espresso tracking-wide"
+                  >Same-Day Chilled Delivery</span
+                >
+              </div>
+
+              <div
+                class="badge-float flex items-center gap-3 bg-white/90 px-5 py-2.5 rounded-full border border-gold/40 shadow-xs"
+                style="animation-delay: 1.2s"
+              >
+                <span
+                  class="w-8 h-8 rounded-full bg-gold text-espresso flex items-center justify-center text-sm"
+                >
+                  <i class="fa-solid fa-gem"></i>
+                </span>
+                <span
+                  class="text-xs sm:text-sm font-bold text-espresso tracking-wide"
+                  >24K Gold Leaf Finishing</span
+                >
+              </div>
+
+              <div
+                class="badge-float flex items-center gap-3 bg-white/90 px-5 py-2.5 rounded-full border border-gold/40 shadow-xs"
+                style="animation-delay: 1.6s"
+              >
+                <span
+                  class="w-8 h-8 rounded-full bg-espresso text-gold flex items-center justify-center text-sm"
+                >
+                  <i class="fa-solid fa-hat-wizard"></i>
+                </span>
+                <span
+                  class="text-xs sm:text-sm font-bold text-espresso tracking-wide"
+                  >Master French Pastry Chefs</span
+                >
+              </div>
+
+              <div
+                class="badge-float flex items-center gap-3 bg-white/90 px-5 py-2.5 rounded-full border border-gold/40 shadow-xs"
+                style="animation-delay: 2s"
+              >
+                <span
+                  class="w-8 h-8 rounded-full bg-berry text-cream flex items-center justify-center text-sm"
+                >
+                  <i class="fa-solid fa-cake-candles"></i>
+                </span>
+                <span
+                  class="text-xs sm:text-sm font-bold text-espresso tracking-wide"
+                  >Custom Bespoke Celebration Cakes</span
+                >
+              </div>
+            </div>
+
+            <!-- Badge Strip Copy 2 (Seamless Loop) -->
+            <div
+              class="flex items-center shrink-0 gap-5 px-3"
+              aria-hidden="true"
+            >
+              <div
+                class="badge-float flex items-center gap-3 bg-white/90 px-5 py-2.5 rounded-full border border-gold/40 shadow-xs"
+              >
+                <span
+                  class="w-8 h-8 rounded-full bg-espresso text-gold flex items-center justify-center text-sm"
+                >
+                  <i class="fa-solid fa-award"></i>
+                </span>
+                <span
+                  class="text-xs sm:text-sm font-bold text-espresso tracking-wide"
+                  >Artisan Chocolatier</span
+                >
+              </div>
+
+              <div
+                class="badge-float flex items-center gap-3 bg-white/90 px-5 py-2.5 rounded-full border border-gold/40 shadow-xs"
+                style="animation-delay: 0.4s"
+              >
+                <span
+                  class="w-8 h-8 rounded-full bg-berry text-cream flex items-center justify-center text-sm"
+                >
+                  <i class="fa-solid fa-leaf"></i>
+                </span>
+                <span
+                  class="text-xs sm:text-sm font-bold text-espresso tracking-wide"
+                  >100% Organic Normandy Butter</span
+                >
+              </div>
+
+              <div
+                class="badge-float flex items-center gap-3 bg-white/90 px-5 py-2.5 rounded-full border border-gold/40 shadow-xs"
+                style="animation-delay: 0.8s"
+              >
+                <span
+                  class="w-8 h-8 rounded-full bg-espresso text-gold flex items-center justify-center text-sm"
+                >
+                  <i class="fa-solid fa-snowflake"></i>
+                </span>
+                <span
+                  class="text-xs sm:text-sm font-bold text-espresso tracking-wide"
+                  >Same-Day Chilled Delivery</span
+                >
+              </div>
+
+              <div
+                class="badge-float flex items-center gap-3 bg-white/90 px-5 py-2.5 rounded-full border border-gold/40 shadow-xs"
+                style="animation-delay: 1.2s"
+              >
+                <span
+                  class="w-8 h-8 rounded-full bg-gold text-espresso flex items-center justify-center text-sm"
+                >
+                  <i class="fa-solid fa-gem"></i>
+                </span>
+                <span
+                  class="text-xs sm:text-sm font-bold text-espresso tracking-wide"
+                  >24K Gold Leaf Finishing</span
+                >
+              </div>
+
+              <div
+                class="badge-float flex items-center gap-3 bg-white/90 px-5 py-2.5 rounded-full border border-gold/40 shadow-xs"
+                style="animation-delay: 1.6s"
+              >
+                <span
+                  class="w-8 h-8 rounded-full bg-espresso text-gold flex items-center justify-center text-sm"
+                >
+                  <i class="fa-solid fa-hat-wizard"></i>
+                </span>
+                <span
+                  class="text-xs sm:text-sm font-bold text-espresso tracking-wide"
+                  >Master French Pastry Chefs</span
+                >
+              </div>
+
+              <div
+                class="badge-float flex items-center gap-3 bg-white/90 px-5 py-2.5 rounded-full border border-gold/40 shadow-xs"
+                style="animation-delay: 2s"
+              >
+                <span
+                  class="w-8 h-8 rounded-full bg-berry text-cream flex items-center justify-center text-sm"
+                >
+                  <i class="fa-solid fa-cake-candles"></i>
+                </span>
+                <span
+                  class="text-xs sm:text-sm font-bold text-espresso tracking-wide"
+                  >Custom Bespoke Celebration Cakes</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. BOUTIQUE COLLECTIONS, SEARCH & 12-ITEM CATALOG -->
+        <div
+          id="boutique-menu"
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16"
+        >
+          <!-- Section Heading -->
+          <div class="text-center max-w-2xl mx-auto mb-8 reveal-on-scroll">
+            <p
+              class="text-xs uppercase tracking-[0.25em] text-goldDark font-bold mb-2"
+            >
+              The Seasonal Menu
+            </p>
+            <h2
+              class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso tracking-tight"
+            >
+              Curated Cakes, Cupcakes &amp; Sweet Couture
+            </h2>
+          </div>
+
+          <!-- Search & Filter Bar -->
+          <div
+            class="bg-white/95 backdrop-blur-xs p-4 sm:p-5 rounded-2xl shadow-luxury border border-gold/30 mb-8 reveal-on-scroll"
+          >
+            <form
+              onsubmit="handleSearchSubmit(event)"
+              class="flex flex-col md:flex-row items-stretch md:items-center gap-3"
+            >
+              <!-- Filter Type Dropdown -->
+              <div class="relative md:w-64 shrink-0">
+                <select
+                  id="search-filter-type"
+                  onchange="applyProductFilter()"
+                  aria-label="Search filter type"
+                  class="luxury-input w-full appearance-none bg-cream border border-gold/40 text-espresso text-sm font-semibold rounded-xl px-4 py-3 pr-10 cursor-pointer transition-all"
+                >
+                  <option value="name">Search by Product Name</option>
+                  <option value="category">Search by Category</option>
+                </select>
+                <div
+                  class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-goldDark"
+                >
+                  <i class="fa-solid fa-chevron-down text-xs"></i>
+                </div>
+              </div>
+
+              <!-- Real-Time Search Input -->
+              <div class="relative flex-grow">
+                <span
+                  class="absolute inset-y-0 left-0 flex items-center pl-4 text-cocoa/45 pointer-events-none"
+                >
+                  <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                </span>
+                <input
+                  type="text"
+                  id="search-input"
+                  oninput="applyProductFilter()"
+                  placeholder="Search signature cakes, velvet cupcakes, macarons, tarts..."
+                  class="luxury-input w-full bg-white border border-gold/40 text-espresso placeholder-cocoa/45 text-sm rounded-xl pl-10 pr-10 py-3 transition-all"
+                />
+                <button
+                  type="button"
+                  id="clear-search-btn"
+                  onclick="clearSearch()"
+                  aria-label="Clear search"
+                  class="hidden absolute inset-y-0 right-0 items-center pr-3.5 text-cocoa/50 hover:text-berry cursor-pointer"
+                >
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+
+              <!-- Search Submit Button -->
+              <button
+                type="submit"
+                class="md:w-36 shrink-0 bg-espresso hover:bg-berry text-white font-semibold text-sm py-3 px-6 rounded-xl transition-colors duration-200 shadow-sm cursor-pointer"
+              >
+                Search
+              </button>
+            </form>
+
+            <!-- Interactive Category Filter Pills -->
+            <div
+              class="flex flex-wrap items-center justify-center gap-2.5 pt-4 mt-4 border-t border-gold/20"
+            >
+              <button
+                type="button"
+                onclick="selectCategoryPill('', this)"
+                class="category-pill px-4 py-1.5 rounded-full text-xs font-bold bg-espresso text-cream transition-all cursor-pointer"
+              >
+                All Creations (12)
+              </button>
+              <button
+                type="button"
+                onclick="selectCategoryPill('Signature Cakes', this)"
+                class="category-pill px-4 py-1.5 rounded-full text-xs font-bold bg-cream text-espresso hover:bg-champagne border border-gold/30 transition-all cursor-pointer"
+              >
+                Signature Cakes
+              </button>
+              <button
+                type="button"
+                onclick="selectCategoryPill('Artisan Cupcakes', this)"
+                class="category-pill px-4 py-1.5 rounded-full text-xs font-bold bg-cream text-espresso hover:bg-champagne border border-gold/30 transition-all cursor-pointer"
+              >
+                Artisan Cupcakes
+              </button>
+              <button
+                type="button"
+                onclick="selectCategoryPill('French Pastries', this)"
+                class="category-pill px-4 py-1.5 rounded-full text-xs font-bold bg-cream text-espresso hover:bg-champagne border border-gold/30 transition-all cursor-pointer"
+              >
+                French Pastries
+              </button>
+              <button
+                type="button"
+                onclick="selectCategoryPill('Macarons', this)"
+                class="category-pill px-4 py-1.5 rounded-full text-xs font-bold bg-cream text-espresso hover:bg-champagne border border-gold/30 transition-all cursor-pointer"
+              >
+                Macarons
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty Search State -->
+          <div
+            id="empty-search-state"
+            class="hidden text-center py-16 bg-white rounded-3xl border border-gold/25 shadow-xs"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-champagne text-goldDark flex items-center justify-center mx-auto mb-4 text-2xl"
+            >
+              <i class="fa-solid fa-cake-candles"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-espresso mb-1">
+              No Confections Found
+            </h3>
+            <p class="text-sm text-cocoa/70 mb-5">
+              We couldn't find any pastry matching your search criteria.
+            </p>
+            <button
+              onclick="clearSearch()"
+              class="px-5 py-2.5 rounded-xl bg-gold text-espresso text-sm font-bold hover:bg-goldDark hover:text-white transition-colors cursor-pointer"
+            >
+              Reset Search
+            </button>
+          </div>
+
+          <!-- 3-Column Responsive Product Grid (12 Luxury Desserts) -->
+          <div
+            id="products-grid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          >
+            <!-- Product Cards Injected Dynamically -->
+          </div>
+        </div>
+
+        <!-- 4. INTERACTIVE "CHEF'S SIGNATURE GALLERY / ATELIER VISUAL SHOWCASE" WITH LIGHTBOX -->
+        <div
+          id="atelier-gallery"
+          class="bg-champagne/65 border-y border-gold/30 py-16 sm:py-20"
+        >
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal-on-scroll">
+              <span
+                class="text-xs uppercase tracking-[0.26em] text-goldDark font-bold block mb-2"
+              >
+                Visual Indulgence
+              </span>
+              <h2
+                class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso"
+              >
+                Atelier Visual Showcase
+              </h2>
+              <p class="text-sm sm:text-base text-cocoa/80 mt-3">
+                Step inside our Parisian pastry kitchen. Click any creation
+                below to inspect our delicate piping, mirror glazes, and
+                gold-leaf artistry in full view.
+              </p>
+            </div>
+
+            <!-- 8-Image Interactive Masonry / Grid Gallery -->
+            <div
+              id="atelier-gallery-grid"
+              class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 reveal-on-scroll"
+            >
+              <!-- Populated dynamically via JS for crisp Lightbox interaction -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. "THE BESPOKE CAKE EXPERIENCE" SPLIT STORY SECTION -->
+        <div
+          id="bespoke-story"
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
+        >
+          <div
+            class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center reveal-on-scroll"
+          >
+            <!-- Split Visuals -->
+            <div class="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-6">
+              <div class="space-y-4 sm:space-y-6 pt-6">
+                <div
+                  class="rounded-3xl overflow-hidden shadow-luxury border border-gold/35 aspect-[3/4] group"
+                >
+                  <img
+                    src="images/dow17.jpg"
+                    alt="Tiered Wedding & Celebration Cake"
+                    onerror="
+                      this.onerror = null;
+                      this.src =
+                        'https://placehold.co/600x800/F2E8DC/2C1810?text=Bespoke+Tiered+Cake';
+                    "
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <div
+                  class="bg-espresso text-cream p-5 rounded-2xl border border-gold/40 shadow-md"
+                >
+                  <i
+                    class="fa-solid fa-quote-left text-gold text-lg mb-2 block"
+                  ></i>
+                  <p
+                    class="font-serif italic text-base sm:text-lg leading-snug text-champagne"
+                  >
+                    “Pastry is edible architecture—where aroma, velvet texture,
+                    and elegance meet.”
+                  </p>
+                  <span
+                    class="text-[11px] uppercase tracking-widest text-gold font-bold mt-2 block"
+                  >
+                    — Chef Laurent Moreau
+                  </span>
+                </div>
+              </div>
+
+              <div class="space-y-4 sm:space-y-6">
+                <div
+                  class="rounded-3xl overflow-hidden shadow-luxury border border-gold/35 aspect-[3/4] group"
+                >
+                  <img
+                    src="images/dow15.jpg"
+                    alt="Hand-piped Gourmet Cupcakes"
+                    onerror="
+                      this.onerror = null;
+                      this.src =
+                        'https://placehold.co/600x800/4A2E32/FAF6F0?text=Gourmet+Cupcakes';
+                    "
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <div
+                  class="rounded-2xl overflow-hidden shadow-luxury border border-gold/35 aspect-[4/3] group"
+                >
+                  <img
+                    src="images/dow16.jpg"
+                    alt="Praline & Gold Leaf Tart"
+                    onerror="
+                      this.onerror = null;
+                      this.src =
+                        'https://placehold.co/600x450/C59B5F/2C1810?text=Praline+Artistry';
+                    "
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Narrative & Craft Pillars -->
+            <div class="lg:col-span-6 space-y-6">
+              <span
+                class="inline-block text-xs uppercase tracking-[0.25em] text-goldDark font-bold"
+              >
+                The Bespoke Cake Experience
+              </span>
+              <h2
+                class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso leading-tight"
+              >
+                Why Discerning Connoisseurs Choose
+                <span class="italic text-berry">Velours &amp; Sucre</span>
+              </h2>
+              <p class="text-cocoa/85 text-base leading-relaxed">
+                From intimate afternoon tea gatherings to grand soirées, every
+                cake and cupcake box is composed to order. We reject artificial
+                essences and mass production in favor of slow-infused vanilla
+                pods, roasted Piedmont hazelnuts, and hand-tempered couverture
+                chocolate.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-5 pt-2">
+                <div
+                  class="bg-white p-5 rounded-2xl border border-gold/30 shadow-xs"
+                >
+                  <div
+                    class="w-10 h-10 rounded-xl bg-champagne text-espresso flex items-center justify-center text-lg mb-3"
+                  >
+                    <i class="fa-solid fa-mortar-pestle"></i>
+                  </div>
+                  <h4 class="font-serif text-xl font-bold text-espresso mb-1">
+                    Single-Origin Cocoa
+                  </h4>
+                  <p class="text-xs text-cocoa/75 leading-relaxed">
+                    Crafted exclusively with 70% Guanaja &amp; Caraïbe Valrhona
+                    chocolate for deep velvety richness.
+                  </p>
+                </div>
+
+                <div
+                  class="bg-white p-5 rounded-2xl border border-gold/30 shadow-xs"
+                >
+                  <div
+                    class="w-10 h-10 rounded-xl bg-champagne text-berry flex items-center justify-center text-lg mb-3"
+                  >
+                    <i class="fa-solid fa-box-open"></i>
+                  </div>
+                  <h4 class="font-serif text-xl font-bold text-espresso mb-1">
+                    Chilled Couture Packaging
+                  </h4>
+                  <p class="text-xs text-cocoa/75 leading-relaxed">
+                    Delivered in temperature-controlled satin-ribbon keepsake
+                    boxes to preserve delicate buttercream.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-3">
+                <a
+                  href="#boutique-menu"
+                  class="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-espresso hover:bg-berry text-cream text-sm font-semibold transition-colors shadow-md"
+                >
+                  <span>Curate Your Tasting Box</span>
+                  <i class="fa-solid fa-arrow-up text-xs"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 2: DEDICATED LOGIN PAGE (#login)                               -->
+      <!-- =================================================================== -->
+      <section
+        id="view-login"
+        class="view-section hidden min-h-[calc(100vh-8rem)] flex items-center justify-center px-4 py-12"
+      >
+        <div
+          class="w-full max-w-lg bg-white rounded-3xl shadow-luxury border border-gold/35 p-8 sm:p-10"
+        >
+          <div class="text-center mb-8">
+            <span
+              class="inline-block text-xs uppercase tracking-[0.25em] text-goldDark font-bold mb-1.5"
+            >
+              Member Atelier
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+              Welcome Back
+            </h2>
+            <p class="text-sm text-cocoa/70 mt-1">
+              Sign in to curate your pastry box &amp; saved favorites
+            </p>
+          </div>
+
+          <!-- Inline Error Alert inside Login Form -->
+          <div
+            id="login-error-box"
+            class="hidden mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-center gap-2.5"
+          >
+            <i class="fa-solid fa-circle-exclamation text-red-600"></i>
+            <span id="login-error-text">Invalid email or password.</span>
+          </div>
+
+          <form onsubmit="handleLoginSubmit(event)" class="space-y-5">
+            <div>
+              <label
+                for="login-email"
+                class="block text-sm font-semibold text-espresso mb-1.5"
+                >Email</label
+              >
+              <input
+                type="email"
+                id="login-email"
+                required
+                placeholder="Enter email"
+                class="luxury-input w-full px-4 py-3 rounded-xl bg-cream/70 border border-gold/45 text-espresso text-sm transition-all"
+              />
+            </div>
+
+            <div>
+              <label
+                for="login-password"
+                class="block text-sm font-semibold text-espresso mb-1.5"
+                >Password</label
+              >
+              <div class="relative">
+                <input
+                  type="password"
+                  id="login-password"
+                  required
+                  placeholder="Enter password"
+                  class="luxury-input w-full px-4 py-3 rounded-xl bg-cream/70 border border-gold/45 text-espresso text-sm pr-11 transition-all"
+                />
+                <button
+                  type="button"
+                  onclick="togglePasswordVisibility('login-password', this)"
+                  aria-label="Toggle password visibility"
+                  class="absolute inset-y-0 right-0 px-3.5 text-cocoa/50 hover:text-espresso cursor-pointer"
+                >
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <label
+                class="inline-flex items-center gap-2.5 cursor-pointer select-none"
+              >
+                <input
+                  type="checkbox"
+                  id="login-remember"
+                  class="w-4 h-4 rounded border-gold text-berry focus:ring-gold accent-berry cursor-pointer"
+                />
+                <span class="text-sm text-cocoa font-medium">Remember Me</span>
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-xl bg-espresso hover:bg-berry text-white font-semibold text-sm tracking-wide shadow-md transition-all duration-200 cursor-pointer"
+            >
+              Login
+            </button>
+          </form>
+
+          <div
+            class="mt-6 pt-5 border-t border-gold/20 text-center text-sm text-cocoa/80"
+          >
+            Don't have an account?
+            <a
+              href="#register"
+              onclick="
+                navigateTo('register');
+                return false;
+              "
+              class="font-semibold text-berry hover:text-goldDark underline underline-offset-4 ml-1"
+            >
+              Register
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: DEDICATED REGISTER PAGE (#register)                         -->
+      <!-- =================================================================== -->
+      <section
+        id="view-register"
+        class="view-section hidden min-h-[calc(100vh-8rem)] flex items-center justify-center px-4 py-12"
+      >
+        <div
+          class="w-full max-w-xl bg-white rounded-3xl shadow-luxury border border-gold/35 p-8 sm:p-10"
+        >
+          <div class="text-center mb-8">
+            <span
+              class="inline-block text-xs uppercase tracking-[0.25em] text-goldDark font-bold mb-1.5"
+            >
+              Private Membership
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+              Create Your Account
+            </h2>
+            <p class="text-sm text-cocoa/70 mt-1">
+              Join Velours &amp; Sucre for bespoke cakes &amp; artisan treats
+            </p>
+          </div>
+
+          <form onsubmit="handleRegisterSubmit(event)" class="space-y-5">
+            <!-- First Name & Last Name Side-by-Side -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="reg-firstname"
+                  class="block text-sm font-semibold text-espresso mb-1.5"
+                  >First Name</label
+                >
+                <input
+                  type="text"
+                  id="reg-firstname"
+                  required
+                  placeholder="Enter first name"
+                  class="luxury-input w-full px-4 py-3 rounded-xl bg-cream/70 border border-gold/45 text-espresso text-sm transition-all"
+                />
+              </div>
+              <div>
+                <label
+                  for="reg-lastname"
+                  class="block text-sm font-semibold text-espresso mb-1.5"
+                  >Last Name</label
+                >
+                <input
+                  type="text"
+                  id="reg-lastname"
+                  required
+                  placeholder="Enter last name"
+                  class="luxury-input w-full px-4 py-3 rounded-xl bg-cream/70 border border-gold/45 text-espresso text-sm transition-all"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="reg-email"
+                class="block text-sm font-semibold text-espresso mb-1.5"
+                >Email</label
+              >
+              <input
+                type="email"
+                id="reg-email"
+                required
+                placeholder="Enter email"
+                class="luxury-input w-full px-4 py-3 rounded-xl bg-cream/70 border border-gold/45 text-espresso text-sm transition-all"
+              />
+            </div>
+
+            <div>
+              <label
+                for="reg-password"
+                class="block text-sm font-semibold text-espresso mb-1.5"
+                >Password</label
+              >
+              <div class="relative">
+                <input
+                  type="password"
+                  id="reg-password"
+                  required
+                  minlength="4"
+                  placeholder="Enter password"
+                  class="luxury-input w-full px-4 py-3 rounded-xl bg-cream/70 border border-gold/45 text-espresso text-sm pr-11 transition-all"
+                />
+                <button
+                  type="button"
+                  onclick="togglePasswordVisibility('reg-password', this)"
+                  aria-label="Toggle password visibility"
+                  class="absolute inset-y-0 right-0 px-3.5 text-cocoa/50 hover:text-espresso cursor-pointer"
+                >
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-xl bg-espresso hover:bg-berry text-white font-semibold text-sm tracking-wide shadow-md transition-all duration-200 cursor-pointer"
+            >
+              Register
+            </button>
+          </form>
+
+          <div
+            class="mt-6 pt-5 border-t border-gold/20 text-center text-sm text-cocoa/80"
+          >
+            Have an account?
+            <a
+              href="#login"
+              onclick="
+                navigateTo('login');
+                return false;
+              "
+              class="font-semibold text-berry hover:text-goldDark underline underline-offset-4 ml-1"
+            >
+              Login
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 4: DEDICATED CART & FAVORITES PAGE (#cart)                     -->
+      <!-- =================================================================== -->
+      <section
+        id="view-cart"
+        class="view-section hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24"
+      >
+        <!-- Back to Shop Breadcrumb -->
+        <div class="mb-6 flex items-center justify-between">
+          <button
+            onclick="navigateTo('home')"
+            class="inline-flex items-center gap-2 text-sm font-semibold text-cocoa hover:text-berry transition-colors cursor-pointer"
+          >
+            <i class="fa-solid fa-arrow-left text-xs"></i>
+            <span>Continue Exploring Boutique</span>
+          </button>
+          <span
+            class="text-xs uppercase tracking-[0.2em] text-goldDark font-bold"
+          >
+            Your Private Order
+          </span>
+        </div>
+
+        <!-- CART ITEMS GRID -->
+        <div
+          id="cart-page-grid"
+          class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10"
+        >
+          <!-- Rendered dynamically via JS -->
+        </div>
+
+        <!-- Empty Cart Message -->
+        <div id="cart-empty-message" class="hidden py-10 text-center">
+          <p class="text-base font-medium text-cocoa/75">Your cart is empty.</p>
+        </div>
+
+        <!-- TOTAL PRICE DISPLAY -->
+        <div class="text-center py-6 border-b border-gold/30">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">
+            Total Price:
+            <span id="cart-total-price" class="text-berry">$0.00</span>
+          </h2>
+        </div>
+
+        <!-- FAVORITE ITEMS SECTION -->
+        <div class="mt-12">
+          <div class="text-center mb-10">
+            <h2
+              class="inline-block font-serif text-2xl sm:text-3xl font-bold text-espresso pb-2.5 border-b-2 border-berry px-4"
+            >
+              Favorite Items
+            </h2>
+          </div>
+
+          <!-- Empty Favorites Message -->
+          <div id="favorites-empty-message" class="hidden py-8 text-center">
+            <p class="text-base font-medium text-cocoa/75">
+              You have no favorite items.
+            </p>
+          </div>
+
+          <!-- Favorite Items Grid -->
+          <div
+            id="favorites-page-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 max-w-4xl mx-auto"
+          >
+            <!-- Rendered dynamically via JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- LUXURY NEWSLETTER & BOUTIQUE FOOTER                                   -->
+    <!-- ===================================================================== -->
+    <footer class="bg-espresso text-champagne border-t border-gold/30 mt-auto">
+      <!-- Newsletter Ribbon -->
+      <div class="border-b border-gold/20 py-12">
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center"
+        >
+          <div class="lg:col-span-6 space-y-2">
+            <span
+              class="text-xs uppercase tracking-[0.25em] text-gold font-bold"
+              >The Private Tasting List</span
+            >
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream">
+              Receive Seasonal Menu Previews &amp; Invitations
+            </h3>
+            <p class="text-xs sm:text-sm text-champagne/75">
+              Subscribe to be first to reserve limited-edition holiday entremets
+              and complimentary tasting boxes.
+            </p>
+          </div>
+
+          <form
+            onsubmit="handleNewsletterSubmit(event)"
+            class="lg:col-span-6 flex flex-col sm:flex-row gap-3"
+          >
+            <input
+              type="email"
+              id="newsletter-email"
+              required
+              placeholder="Enter your email address..."
+              class="flex-grow px-4 py-3.5 rounded-xl bg-white/10 border border-gold/35 text-cream placeholder-champagne/50 text-sm focus:outline-none focus:border-gold"
+            />
+            <button
+              type="submit"
+              class="px-7 py-3.5 rounded-xl bg-gold hover:bg-goldDark text-espresso font-bold text-sm tracking-wide transition-colors shrink-0 cursor-pointer"
+            >
+              Join Atelier List
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Boutique Info Columns -->
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs"
+      >
+        <div class="space-y-3">
+          <div class="font-serif text-2xl font-bold tracking-wider text-cream">
+            VELOURS <span class="text-gold">&amp;</span> SUCRE
+          </div>
+          <p class="text-champagne/70 leading-relaxed">
+            Haute Pâtisserie &amp; Artisanal Cake Atelier. Handcrafted daily
+            with Madagascar bourbon vanilla, Valrhona chocolate &amp; organic
+            Normandy butter.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a
+              href="#home"
+              onclick="
+                navigateTo('home');
+                return false;
+              "
+              aria-label="Instagram"
+              class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-espresso text-gold flex items-center justify-center transition-colors"
+            >
+              <i class="fa-brands fa-instagram text-sm"></i>
+            </a>
+            <a
+              href="#home"
+              onclick="
+                navigateTo('home');
+                return false;
+              "
+              aria-label="Pinterest"
+              class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-espresso text-gold flex items-center justify-center transition-colors"
+            >
+              <i class="fa-brands fa-pinterest-p text-sm"></i>
+            </a>
+            <a
+              href="#home"
+              onclick="
+                navigateTo('home');
+                return false;
+              "
+              aria-label="Facebook"
+              class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-espresso text-gold flex items-center justify-center transition-colors"
+            >
+              <i class="fa-brands fa-facebook-f text-sm"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="font-serif text-lg font-bold text-gold">
+            Boutique Collections
+          </h4>
+          <ul class="space-y-2 text-champagne/75">
+            <li>
+              <a
+                href="#boutique-menu"
+                onclick="
+                  navigateTo('home');
+                  return false;
+                "
+                class="hover:text-gold transition-colors"
+                >Signature Layered Cakes</a
+              >
+            </li>
+            <li>
+              <a
+                href="#boutique-menu"
+                onclick="
+                  navigateTo('home');
+                  return false;
+                "
+                class="hover:text-gold transition-colors"
+                >Artisan Swirl Cupcakes</a
+              >
+            </li>
+            <li>
+              <a
+                href="#boutique-menu"
+                onclick="
+                  navigateTo('home');
+                  return false;
+                "
+                class="hover:text-gold transition-colors"
+                >French Mille-Feuille &amp; Tarts</a
+              >
+            </li>
+            <li>
+              <a
+                href="#boutique-menu"
+                onclick="
+                  navigateTo('home');
+                  return false;
+                "
+                class="hover:text-gold transition-colors"
+                >Couture Macaron Gift Boxes</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="font-serif text-lg font-bold text-gold">
+            Atelier Boutique Hours
+          </h4>
+          <ul class="space-y-2 text-champagne/75">
+            <li class="flex justify-between">
+              <span>Mon – Fri:</span
+              ><span class="text-cream font-medium">8:00 AM – 9:00 PM</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Saturday:</span
+              ><span class="text-cream font-medium">9:00 AM – 10:00 PM</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Sunday:</span
+              ><span class="text-cream font-medium">10:00 AM – 8:00 PM</span>
+            </li>
+            <li class="text-gold pt-1">
+              <i class="fa-solid fa-truck-fast mr-1.5"></i> Chilled Courier
+              Daily
+            </li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="font-serif text-lg font-bold text-gold">Flagship Salon</h4>
+          <p class="text-champagne/75 leading-relaxed">
+            24 Rue Saint-Honoré, Salon de Thé<br />
+            Private Tastings &amp; Bespoke Orders
+          </p>
+          <p class="text-cream font-medium pt-1">
+            <i class="fa-solid fa-phone text-gold mr-1.5"></i> +1 (800)
+            555-SUCRE
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="border-t border-gold/15 py-5 text-center text-[11px] text-champagne/55"
+      >
+        &copy; 2026 Velours &amp; Sucre Haute Pâtisserie. All Rights Reserved.
+      </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- PRODUCT QUICK-VIEW MODAL (Flavor Notes, Allergens, Serving Size)      -->
+    <!-- ===================================================================== -->
+    <div
+      id="quickview-modal-backdrop"
+      onclick="if (event.target === this) closeQuickViewModal();"
+      class="hidden fixed inset-0 z-50 bg-espresso/65 backdrop-blur-xs flex items-center justify-center p-4 transition-opacity"
+    >
+      <div
+        class="bg-white rounded-3xl shadow-2xl border border-gold/40 max-w-2xl w-full overflow-hidden grid md:grid-cols-12 relative animate-fade-in"
+      >
+        <button
+          type="button"
+          onclick="closeQuickViewModal()"
+          aria-label="Close Quick View"
+          class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-cream/90 hover:bg-espresso hover:text-white text-espresso flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- Left Image -->
+        <div class="md:col-span-6 bg-champagne h-64 md:h-auto">
+          <img
+            id="qv-image"
+            src=""
+            alt=""
+            onerror="
+              this.onerror = null;
+              this.src =
+                'https://placehold.co/600x700/F2E8DC/2C1810?text=Velours+%26+Sucre';
+            "
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Right Details -->
+        <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span
+              id="qv-category"
+              class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-champagne text-espresso mb-2"
+            >
+              Category
+            </span>
+            <h3
+              id="qv-name"
+              class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-tight mb-2"
+            >
+              Product Name
+            </h3>
+            <p
+              id="qv-price"
+              class="font-serif text-2xl font-bold text-berry mb-4"
+            >
+              $0.00
+            </p>
+            <p
+              id="qv-desc"
+              class="text-xs sm:text-sm text-cocoa/80 leading-relaxed mb-5"
+            >
+              Description
+            </p>
+
+            <div class="space-y-2.5 border-t border-gold/25 pt-4 text-xs">
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-sparkles text-goldDark mt-0.5"></i>
+                <div>
+                  <span class="font-bold text-espresso">Flavor Notes:</span>
+                  <span id="qv-notes" class="text-cocoa/80 ml-1"></span>
+                </div>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-users text-goldDark mt-0.5"></i>
+                <div>
+                  <span class="font-bold text-espresso">Serving Size:</span>
+                  <span id="qv-serving" class="text-cocoa/80 ml-1"></span>
+                </div>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-wheat-awn text-goldDark mt-0.5"></i>
+                <div>
+                  <span class="font-bold text-espresso">Allergens:</span>
+                  <span id="qv-allergens" class="text-cocoa/80 ml-1"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="pt-6 mt-5 border-t border-gold/25 flex items-center gap-3"
+          >
+            <button
+              id="qv-fav-btn"
+              type="button"
+              class="w-11 h-11 rounded-xl border border-gold/40 bg-cream text-espresso hover:border-berry hover:text-berry flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <i class="fa-regular fa-heart text-lg"></i>
+            </button>
+            <button
+              id="qv-cart-btn"
+              type="button"
+              class="flex-1 py-3 px-5 rounded-xl bg-espresso hover:bg-berry text-white text-sm font-semibold transition-colors cursor-pointer"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ATELIER GALLERY LIGHTBOX PREVIEW MODAL                                -->
+    <!-- ===================================================================== -->
+    <div
+      id="lightbox-modal-backdrop"
+      onclick="if (event.target === this) closeLightbox();"
+      class="hidden fixed inset-0 z-50 bg-espresso/85 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        class="max-w-3xl w-full bg-espresso border border-gold/45 rounded-3xl overflow-hidden shadow-2xl relative animate-fade-in"
+      >
+        <button
+          type="button"
+          onclick="closeLightbox()"
+          aria-label="Close Lightbox"
+          class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-espresso/80 hover:bg-gold hover:text-espresso text-cream border border-gold/40 flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="aspect-[16/10] w-full bg-black overflow-hidden">
+          <img
+            id="lightbox-img"
+            src=""
+            alt=""
+            onerror="
+              this.onerror = null;
+              this.src =
+                'https://placehold.co/1200x750/2C1810/C59B5F?text=Velours+%26+Sucre+Atelier';
+            "
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <div
+          class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-espresso text-cream"
+        >
+          <div>
+            <span
+              id="lightbox-tag"
+              class="text-[11px] uppercase tracking-[0.22em] text-gold font-bold block mb-1"
+            >
+              Atelier Craft
+            </span>
+            <h3
+              id="lightbox-title"
+              class="font-serif text-2xl font-bold text-cream"
+            >
+              Creation Title
+            </h3>
+            <p
+              id="lightbox-caption"
+              class="text-xs sm:text-sm text-champagne/80 mt-0.5"
+            >
+              Caption
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="stepLightbox(-1)"
+              aria-label="Previous image"
+              class="w-10 h-10 rounded-full border border-gold/40 text-gold hover:bg-gold hover:text-espresso flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button
+              type="button"
+              onclick="stepLightbox(1)"
+              aria-label="Next image"
+              class="w-10 h-10 rounded-full border border-gold/40 text-gold hover:bg-gold hover:text-espresso flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CUSTOM MODAL DIALOG (Replaces native alert() for "Account created!")  -->
+    <!-- ===================================================================== -->
+    <div
+      id="custom-modal-backdrop"
+      class="hidden fixed inset-0 z-50 bg-espresso/55 backdrop-blur-xs flex items-center justify-center p-4 transition-opacity"
+    >
+      <div
+        class="bg-white rounded-2xl shadow-2xl border border-gold/40 max-w-sm w-full p-6 text-center transform transition-all scale-100"
+      >
+        <div
+          class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center mx-auto mb-3 text-xl"
+        >
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3
+          id="custom-modal-title"
+          class="font-serif text-2xl font-bold text-espresso mb-1.5"
+        >
+          Account created successfully!
+        </h3>
+        <p id="custom-modal-subtitle" class="text-xs text-cocoa/75 mb-6">
+          Please sign in with your new credentials to begin shopping.
+        </p>
+        <button
+          id="custom-modal-ok-btn"
+          onclick="closeCustomModal()"
+          class="w-full py-2.5 px-6 rounded-xl bg-espresso hover:bg-berry text-white text-sm font-semibold transition-colors cursor-pointer"
+        >
+          OK
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- POLITE TOAST NOTIFICATION (Auth Gate & Cart Feedback)                 -->
+    <!-- ===================================================================== -->
+    <div
+      id="toast-container"
+      class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 pointer-events-none"
+    ></div>
+
+    <!-- ===================================================================== -->
+    <!-- VANILLA JAVASCRIPT APPLICATION LOGIC                                  -->
+    <!-- ===================================================================== -->
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
